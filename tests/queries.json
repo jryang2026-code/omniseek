@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q01",
+    "category": "L0_文件名精确秒搜",
+    "query": "Gateway_Incident_Runbook",
+    "expected_file": "Gateway_Incident_Runbook.pdf",
+    "type_filter": null
+  },
+  {
+    "id": "Q02",
+    "category": "L0_扩展名过滤",
+    "query": "预算 ext:xlsx",
+    "expected_file": "2026_Q3_研发与市场预算明细.xlsx",
+    "type_filter": null
+  },
+  {
+    "id": "Q03",
+    "category": "L1_Word精准合同号",
+    "query": "HT-2026-0891",
+    "expected_file": "2026年度供应商合作框架协议.docx",
+    "type_filter": null
+  },
+  {
+    "id": "Q04",
+    "category": "L1_Excel单元格精准SKU",
+    "query": "SKU-9921 氮化镓",
+    "expected_file": "仓库SKU库存与成本台账_202611.xlsx",
+    "type_filter": null
+  },
+  {
+    "id": "Q05",
+    "category": "L1_PDF精确错误码",
+    "query": "ERR_0x8004_UPSTREAM_TIMEOUT",
+    "expected_file": "Gateway_Incident_Runbook.pdf",
+    "type_filter": null
+  },
+  {
+    "id": "Q06",
+    "category": "L2_Word纯语义(无字面重合)",
+    "query": "去上海出差住宾馆每晚最多能花多少钱",
+    "expected_file": "员工差旅与费用管理制度_v3.docx",
+    "type_filter": null
+  },
+  {
+    "id": "Q07",
+    "category": "L2_PPT模糊语义(文件名无意义)",
+    "query": "那个讲海外SaaS订阅收费和削减云端推理成本的PPT",
+    "expected_file": "战略复盘_终版_0918.pptx",
+    "type_filter": null
+  },
+  {
+    "id": "Q08",
+    "category": "L2_Excel跨概念语义",
+    "query": "今年秋季校招准备招多少应届毕业生以及内推费用",
+    "expected_file": "2026_Q3_研发与市场预算明细.xlsx",
+    "type_filter": null
+  },
+  {
+    "id": "Q09",
+    "category": "L2_扫描版无文本PDF(视觉直搜+OCR)",
+    "query": "杭州阿里云服务器托管续费18600元增值税发票",
+    "expected_file": "scan_20261128_004.pdf",
+    "type_filter": null
+  },
+  {
+    "id": "Q10",
+    "category": "L2_微信截图无意义文件名(视觉直搜)",
+    "query": "季度营收柱状图里海外业务涨了多少",
+    "expected_file": "wx_img_7749201.png",
+    "type_filter": null
+  },
+  {
+    "id": "Q11",
+    "category": "L2_纯自然照片无文字(纯视觉跨模态)",
+    "query": "草地上站着一只大白兔子",
+    "expected_file": "IMG_20261201_park.jpg",
+    "type_filter": null
+  },
+  {
+    "id": "Q12",
+    "category": "L2_微信文件过滤+语义",
+    "query": "增长引擎柱状图",
+    "expected_file": "wx_img_7749201.png",
+    "type_filter": "wechat"
+  }
+]

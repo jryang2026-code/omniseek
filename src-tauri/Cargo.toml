@@ -1,0 +1,75 @@
+[package]
+name = "doc-omni-search"
+version = "0.1.0"
+description = "OmniSeek - 本地全模态极速办公文档与图片搜索引擎 (WeMM-Embedding-Omni-0.9B)"
+authors = ["OmniSeek"]
+edition = "2021"
+default-run = "doc-omni-search"
+
+[lib]
+name = "doc_omni_search_lib"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "doc-omni-search"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench_e2e"
+path = "src/bin/bench_e2e.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tantivy = "0.22"
+rusqlite = { version = "0.32", features = ["bundled"] }
+calamine = "0.26"
+zip = { version = "=2.2.2", default-features = false, features = ["deflate"] }
+quick-xml = "0.37"
+lopdf = "0.34"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp"] }
+base64 = "0.22"
+walkdir = "2"
+notify = "7"
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+parking_lot = "0.12"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Data_Pdf",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage",
+    "Storage_Streams",
+    "Globalization",
+    "Foundation",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

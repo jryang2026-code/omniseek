@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+vendor/
+models/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/resources/*.exe
+tests/corpus/
+tests/bench_report.json
+*.log
